@@ -14,3 +14,12 @@ mise.local.toml
 # Temporary files
 *.swp
 *~
+
+# Clojure/JVM local artifacts
+.cpcache/
+.lsp/
+.clj-kondo/.cache/
+.nrepl-port
+.target/
+target/
+classes/

@@ -2,84 +2,60 @@
 
 ## Principles
 
-- Keep changes small, coherent, and reviewable.
+- Keep changes small, coherent and reviewable.
 - Prefer established tools and conventions.
-- Separate proposals, implementation, verification, and adoption.
-- Preserve the project's adopted contracts and decisions.
-- Apply the same contribution rules to humans and AI agents.
+- Separate exploratory proposals, implementation, verification and adoption.
+- Follow the same protocol for human and agent contributors.
 
 ## Development Modes
 
 ### Bootstrap
 
-During initial repository setup, maintainers may make direct
-changes and commits.
-
-The contribution protocol does not need to govern its own
-initial construction.
+Cinnabar is currently in bootstrap mode. The maintainer may make direct
+changes during initial setup. This does not activate governed development
+automatically.
 
 ### Governed Development
 
-Governed development is active in repo-base as of 2026-12-24,
-approved by the maintainer in Issue #3. Activation requires explicit
-maintainer approval recorded in docs/repository-engineering.md. A
-generated repository starts in bootstrap mode.
-
-The governed development protocol:
+When the maintainer explicitly activates governed development, record that
+decision in `docs/repository-engineering.md`. Thereafter:
 
 1. Define a bounded task in a GitHub Issue.
 2. Work in an independent branch or worktree.
-3. Keep changes within the agreed scope.
-4. Run applicable verification.
-5. Submit a Pull Request linked to the Issue.
-6. Address review feedback.
-7. Merge only after the required approval.
+3. Implement within scope and run applicable verification.
+4. Submit a PR linked to the Issue, with actual results.
+5. Address review; merge only after maintainer approval.
 
-## Scope Changes
+## Lightweight TX Trace
 
-When a task requires changes outside its agreed scope,
-stop and request clarification or propose a separate task.
+A GitHub Issue may serve as the task contract: intent, scope, constraints,
+acceptance criteria and references. The corresponding PR records implementation,
+verification, deviations and review. A separate `docs/tx/` file is not required
+for each task. Create a durable standalone contract only for substantial,
+offline, cross-repository or externally consumed work that needs one.
 
 ## Decisions
 
-Record significant adopted decisions in docs/adr/.
-
-Exploratory discussions and ordinary implementation choices
-do not require an ADR.
+Record significant **adopted** decisions in `docs/adr/`. Discussion and
+routine implementation choices need no ADR.
 
 ## Consumer Feedback
 
-Consumer projects using a repo-base snapshot may propose improvements
-through the same Issue and Pull Request protocol in repo-base. Include
-the source repository, the exact snapshot revision, the affected
-component, and the observed behavior. Feedback is a proposal, not an
-automatic synchronization request.
+Report generalizable repo-base behavior upstream with the source repository,
+template snapshot revision, affected component and observed outcome. Changes
+are proposals, not automatic synchronizations.
 
 ## Commits
 
-Use coherent commits with descriptive messages.
-
-Conventional Commits are preferred:
-
-- feat:
-- fix:
-- refactor:
-- docs:
-- test:
-- build:
-- ci:
-- chore:
+Prefer Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`,
+`test:`, `build:`, `ci:`, `chore:`.
 
 ## Verification
 
-Use the operations exposed by justfile. `mise exec -- just doctor`
-checks the declared development toolchain; `mise exec -- just check`
-runs the current repository checks. See docs/repository-engineering.md
-for current coverage and limitations.
-
-Report failures and limitations explicitly.
+Use `mise exec -- just doctor` for toolchain checks and
+`mise exec -- just check` for repository validation and project tests.
+Report failures and skipped checks accurately.
 
 ## Adoption
 
-A submitted change is a proposal, not an adopted decision.
-Final adoption follows the project's approval policy.
+A proposed change is not an adopted decision. Maintainers own final approval.
