@@ -1,10 +1,14 @@
 ## Related Issue
 
-Closes #
+Refs #<!-- TX-n. The linked Issue is the canonical contract. Use a closing keyword only if the maintainer explicitly intends issue closure on merge. -->
+
+## Execution Report
+
+<!-- Link the execution report comment on the Issue. -->
 
 ## Changes
 
-<!-- Describe the actual changes. -->
+<!-- Summarize the actual changes. Do not duplicate the full TX contract. -->
 
 ## Scope
 
@@ -16,4 +20,4 @@ Closes #
 
 ## Limitations
 
-<!-- Unresolved problems, skipped checks, or follow-up work. -->
+<!-- Unresolved problems, skipped checks or follow-up work. -->

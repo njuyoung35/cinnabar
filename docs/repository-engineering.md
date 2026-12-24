@@ -11,10 +11,14 @@ of the software contained in the repository.
 ## Cinnabar Scope
 
 Cinnabar adopted repo-base as its project foundation (ADR 0001). This
-document records Cinnabar's own engineering policy. repo-base remains an
-upstream source of reusable mechanisms and is not a runtime dependency.
-Changes to Cinnabar policy are owned by this repository and are not
-automatically synchronized with repo-base.
+document is canonical for development-mode status, engineering mechanisms,
+verification coverage and label state. The canonical TX contract and PR
+adoption workflow are in [CONTRIBUTING.md](../CONTRIBUTING.md); roadmap and TX
+adoption status are in [docs/milestones.md](milestones.md).
+
+repo-base remains an upstream source of reusable mechanisms and is not a
+runtime dependency. Changes to Cinnabar policy are owned by this repository and
+are not automatically synchronized with repo-base.
 
 ## Principles
 
@@ -46,13 +50,13 @@ agent harness.
 | just | justfile | Stable operation interface |
 | GitHub CLI | mise.toml | Remote collaboration operations |
 | Clojure project | deps.edn, src/, test/ | Minimal namespace, test runner and project aliases |
-| TX contract | GitHub Issues | Bounded task intent, scope and acceptance |
-| Roadmap | docs/milestones.md | Capability milestones and linked TXs |
+| TX contract | GitHub Issues | Canonical task intent, scope and acceptance |
+| Roadmap | docs/milestones.md | Capability milestones and TX adoption status |
 | EditorConfig | .editorconfig | Basic editing consistency |
-| Agent instructions | AGENTS.md | Agent entry point |
-| Contribution protocol | CONTRIBUTING.md | Shared collaboration rules |
+| Agent instructions | AGENTS.md | Agent-specific entry point and constraints |
+| Contribution protocol | CONTRIBUTING.md | Canonical TX contract and PR adoption workflow |
 | Issue Forms | .github/ISSUE_TEMPLATE/ | Bounded task definition |
-| PR template | .github/pull_request_template.md | Change submission |
+| PR template | .github/pull_request_template.md | Adoption request linking Issue and execution report |
 | Labeler | .github/labeler.yml, .github/workflows/labeler.yml | PR label definitions and same-repository application |
 | CI | .github/workflows/ci.yml | Toolchain and repository verification |
 | Renovate | renovate.json | Dependency maintenance |
@@ -70,19 +74,9 @@ repo-base as of 2026-12-24, approved by the maintainer in repo-base
 Issue #3. That activation does not automatically apply to Cinnabar.
 
 No governed-development activation for Cinnabar is recorded in this document.
-The Issue-based TX convention applies to assigned work and does not by itself
-activate governed development. The maintainer's explicit instruction in the
-Issue controls submission, push, PR creation, merge and closure.
-
-## TX Convention
-
-- A GitHub Issue #n is TX-n. The Issue is the canonical execution contract.
-- TX numbers are Issue numbers; they need not be contiguous. PR numbers are
-  not TX identifiers.
-- ChatGPT may author Issues; DSH and other executors implement and verify
-  within the Issue scope. The Issue states the submission path, and a PR is
-  not mandatory unless the maintainer directs one.
-- There is no separate TX counter or mandatory `docs/tx/` journal.
+The PR-based TX adoption workflow in CONTRIBUTING.md is the standard submission
+path for Issue-assigned work and does not by itself activate governed
+development.
 
 ## Clojure Development
 

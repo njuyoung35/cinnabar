@@ -25,17 +25,21 @@ active.
 **Task trace:**
 
 - [TX-1 — Cinnabar foundation](https://github.com/njuyoung35/cinnabar/issues/1)
-  — implemented, verified in CI and merged in PR #2.
+  — implemented, verified in CI and adopted in
+  [PR #2](https://github.com/njuyoung35/cinnabar/pull/2).
 - [TX-3 — M0 consolidation](https://github.com/njuyoung35/cinnabar/issues/3)
-  — implemented and locally verified; not yet pushed or merged.
+  — implemented, verified in CI and adopted in
+  [PR #5](https://github.com/njuyoung35/cinnabar/pull/5).
+- [TX-4 — PR-based human adoption workflow](https://github.com/njuyoung35/cinnabar/issues/4)
+  — implemented and locally verified; not yet adopted.
 
 - [x] Replace template-only project identity with Cinnabar-specific guidance.
 - [x] Configure a Java/JVM and Clojure CLI toolchain via mise.
 - [x] Create a minimal Clojure namespace and a runnable test.
 - [x] Extend `just doctor` and `just check` so CI runs the Clojure test.
 - [ ] Provision repository labels and establish a low-overhead Issue/PR workflow.
-  Area labels are provisioned and the TX convention is documented; work-kind
-  labels remain proposed.
+  Area labels are provisioned and the PR-based TX adoption workflow is
+  documented; work-kind labels remain proposed.
 - [ ] Keep a concrete path for adopting the existing design-token extraction prototype.
   M1 is deferred; the integration decision remains open.
 
@@ -108,16 +112,11 @@ how it was derived, without editing the upstream source.
 ## Operating Principles
 
 - Research and implementation are both legitimate work products.
-- Issue #n is TX-n; the Issue holds the canonical intent, scope, acceptance
-  criteria and discussion. TX numbering follows Issue numbers, need not be
-  contiguous, and has no separate counter.
-- PR numbers are not TX identifiers. When PRs are used, they hold
-  implementation, verification and review history.
-- `docs/milestones.md` retains the long-range capability map.
+- `docs/milestones.md` retains the long-range capability map and TX adoption
+  status.
+- TX and PR adoption rules are canonical in
+  [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Significant *adopted* decisions can be recorded in `docs/adr/`.
-- Do not require a parallel `docs/tx/` log when an Issue/PR already captures
-  the execution contract, trace and outcome; add a durable local contract only
-  when the repository or offline workflow genuinely requires one.
 - Keep identifiers and provenance stable while allowing descriptions to evolve.
 - Defer frameworks, storage engines, UI stacks and large schemas until a concrete
   experiment demonstrates their need.
