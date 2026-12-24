@@ -3,12 +3,12 @@
 ## Entry Points
 
 - README.md — project purpose, current state and entry point
-- docs/milestones.md — capability roadmap; not an implementation contract
-- CONTRIBUTING.md — contribution protocol
-- docs/repository-engineering.md — verification, tooling, labels and governance
+- docs/milestones.md — capability roadmap and TX adoption status; not an implementation contract
+- CONTRIBUTING.md — canonical TX contract and PR adoption workflow
+- docs/repository-engineering.md — development-mode record, verification, tooling and labels
 - docs/adr/ — significant adopted decisions
 - .github/ISSUE_TEMPLATE/ — bounded tasks and experiments
-- .github/pull_request_template.md — proposed change evidence
+- .github/pull_request_template.md — adoption request evidence
 - mise.toml — declared toolchain
 - justfile — standard operations
 
@@ -28,19 +28,13 @@
 - Formalize relationships progressively; do not mistake analogy for a verified
   relation or assume a canonical ontology.
 
-## TX Convention
+## TX Workflow
 
-- A GitHub Issue #n is TX-n. The Issue is the canonical execution contract:
-  intent, scope, constraints, acceptance criteria and references.
-- TX numbers are Issue numbers. They need not be contiguous; gaps are valid.
-  Pull Request numbers are not TX identifiers.
-- Issues may be authored by the maintainer or with ChatGPT. DSH and other
-  executors implement and verify within the agreed scope.
-- Follow the submission path stated in the Issue. Do not create a PR, push,
-  merge, close an Issue or release without explicit maintainer authorization.
-- There is no separate TX counter and no mandatory `docs/tx/` journal. Add a
-  durable standalone contract only when the Issue/PR trace cannot capture the
-  required work.
+- The canonical TX contract, PR adoption workflow and merge authority are in
+  `CONTRIBUTING.md`. Follow that protocol for every assigned Issue.
+- Agent-specific constraints: do not merge, push directly to `main`,
+  force-push, close Issues, release or start M1 without explicit maintainer
+  authorization.
 
 ## Verification
 
@@ -52,8 +46,7 @@
 
 ## Submission
 
-- Describe what changed, why, verification, deviations/blockers and open
-  questions in the PR or execution report.
+- Report actual changes, verification, deviations/blockers and open questions
+  in the Execution Report and PR.
 - Use Issues and PRs as the primary TX/change trace; `docs/tx/` is optional.
 - Record significant adopted decisions in `docs/adr/`.
-- Do not push, merge, close an Issue or release without authorization.

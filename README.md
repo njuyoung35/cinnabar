@@ -45,20 +45,10 @@ tools and Clojure dependencies.
 
 ## Collaboration
 
-- A GitHub Issue #n is TX-n and the canonical task contract. TX numbers are
-  Issue numbers; they need not be contiguous and are not PR numbers.
-- ChatGPT may author Issues; DSH and other executors implement and verify
-  within the Issue scope. The maintainer controls submission, push, PR, merge
-  and adoption.
-- GitHub PRs, when used, hold proposed changes, verification results and review.
-- Accepted decisions of lasting importance live in `docs/adr/`.
-- A separate `docs/tx/` journal is **not** mandatory when Issue/PR history
-  already establishes a sufficient audit trail.
-- Maintainers approve adoption; agents do not push, merge, close Issues or
-  release without authorization.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[repository engineering](docs/repository-engineering.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the canonical TX contract and PR
+adoption workflow, and [repository engineering](docs/repository-engineering.md)
+for development-mode status, tooling, verification and labels. Significant
+adopted decisions live in [docs/adr](docs/adr/).
 
 ## Prior Research
 
