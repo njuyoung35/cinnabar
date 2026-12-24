@@ -1,0 +1,4 @@
+[tools]
+just = "1.60.0"
+gh = "2.108.0"
+actionlint = "1.7.12"

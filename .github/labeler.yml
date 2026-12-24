@@ -1,0 +1,30 @@
+area:docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "**/*.md"
+
+area:tooling:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "mise.toml"
+          - "justfile"
+          - ".editorconfig"
+          - ".gitignore"
+
+area:automation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - ".github/labeler.yml"
+          - "renovate.json"
+
+area:governance:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "AGENTS.md"
+          - "CONTRIBUTING.md"
+          - "docs/adr/**"
+          - ".github/ISSUE_TEMPLATE/**"
+          - ".github/pull_request_template.md"
+          - ".github/CODEOWNERS"

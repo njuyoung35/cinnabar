@@ -1,0 +1,16 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Local mise configuration
+mise.local.toml
+.mise.local.toml
+
+# Temporary files
+*.swp
+*~

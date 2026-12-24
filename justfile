@@ -1,0 +1,29 @@
+default:
+    @just --list
+
+# Install declared development tools.
+setup:
+    mise install
+
+# Inspect the development environment.
+doctor:
+    git --version
+    mise --version
+    @mise ls --project --no-header
+    @if [ -n "$(mise ls --project --missing --no-header)" ]; then \
+        echo "Missing or mismatched project tools:"; \
+        mise ls --project --missing --no-header; \
+        exit 1; \
+    fi
+    mise exec -- just --version
+    mise exec -- gh --version
+    mise exec -- actionlint --version
+
+# Run repository verification.
+check:
+    just --fmt --check
+    actionlint
+
+# Show the current repository state.
+status:
+    git status --short --branch
