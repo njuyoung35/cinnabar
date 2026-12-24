@@ -25,11 +25,19 @@ doctor:
 check:
     just --fmt --check
     actionlint
+    just test
+
+# Run the Clojure tests.
+test:
     clojure -M:test
 
 # Run the smallest Cinnabar entry point.
 run:
     clojure -M -m cinnabar.core
+
+# Start a Clojure REPL with the project paths.
+repl:
+    clojure -M
 
 # Show the current repository state.
 status:

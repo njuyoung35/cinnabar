@@ -7,21 +7,46 @@ questions into small executable experiments.
 Milestones describe capabilities, not release dates or exhaustive architectures.
 A milestone is adopted through reviewed evidence; future scopes may change.
 
+Status terms used in this file:
+
+- **Proposed** — capability or task stated, but not implemented.
+- **Implemented** — change exists in the repository.
+- **Verified** — required checks have been observed passing.
+- **Adopted** — accepted by the maintainer; milestone exit is a separate
+  decision.
+
+M1–M5 are capability goals. No TX numbers are assigned to them and none is
+active.
+
 ## M0 — Executable Foundation (current)
 
 **Goal:** A small, reproducible Clojure workspace with observable behavior.
 
-- [ ] Replace template-only project identity with Cinnabar-specific guidance.
-- [ ] Configure a Java/JVM and Clojure CLI toolchain via mise.
-- [ ] Create a minimal Clojure namespace and a runnable test.
-- [ ] Extend `just doctor` and `just check` so CI runs the Clojure test.
+**Task trace:**
+
+- [TX-1 — Cinnabar foundation](https://github.com/njuyoung35/cinnabar/issues/1)
+  — implemented, verified in CI and merged in PR #2.
+- [TX-3 — M0 consolidation](https://github.com/njuyoung35/cinnabar/issues/3)
+  — implemented and locally verified; not yet pushed or merged.
+
+- [x] Replace template-only project identity with Cinnabar-specific guidance.
+- [x] Configure a Java/JVM and Clojure CLI toolchain via mise.
+- [x] Create a minimal Clojure namespace and a runnable test.
+- [x] Extend `just doctor` and `just check` so CI runs the Clojure test.
 - [ ] Provision repository labels and establish a low-overhead Issue/PR workflow.
+  Area labels are provisioned and the TX convention is documented; work-kind
+  labels remain proposed.
 - [ ] Keep a concrete path for adopting the existing design-token extraction prototype.
+  M1 is deferred; the integration decision remains open.
 
 **Exit:** A fresh checkout can install the declared tools, execute Clojure code,
 run tests with one check command, and present this roadmap.
 
+**M0 exit status:** not adopted. The maintainer owns the exit decision.
+
 ## M1 — Data Ingestion and Entity Inspector
+
+**Status:** deferred; no TX assigned.
 
 **Goal:** Make real design-system records queryable and visible.
 
@@ -83,8 +108,11 @@ how it was derived, without editing the upstream source.
 ## Operating Principles
 
 - Research and implementation are both legitimate work products.
-- Issues hold questions, scopes, acceptance criteria and discussion.
-- Pull Requests hold implementations, verification and review history.
+- Issue #n is TX-n; the Issue holds the canonical intent, scope, acceptance
+  criteria and discussion. TX numbering follows Issue numbers, need not be
+  contiguous, and has no separate counter.
+- PR numbers are not TX identifiers. When PRs are used, they hold
+  implementation, verification and review history.
 - `docs/milestones.md` retains the long-range capability map.
 - Significant *adopted* decisions can be recorded in `docs/adr/`.
 - Do not require a parallel `docs/tx/` log when an Issue/PR already captures

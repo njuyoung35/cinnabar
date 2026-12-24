@@ -11,9 +11,10 @@
 
 ### Bootstrap
 
-Cinnabar is currently in bootstrap mode. The maintainer may make direct
-changes during initial setup. This does not activate governed development
-automatically.
+Cinnabar has not recorded activation of governed development; bootstrap
+authority remains with the maintainer. The maintainer may make direct changes
+during initial setup. Bootstrap does not by itself activate governed
+development.
 
 ### Governed Development
 
@@ -23,16 +24,26 @@ decision in `docs/repository-engineering.md`. Thereafter:
 1. Define a bounded task in a GitHub Issue.
 2. Work in an independent branch or worktree.
 3. Implement within scope and run applicable verification.
-4. Submit a PR linked to the Issue, with actual results.
+4. Submit the result through the path the maintainer specified, normally a PR
+   linked to the Issue, with actual results.
 5. Address review; merge only after maintainer approval.
 
-## Lightweight TX Trace
+## Issue-based TX Convention
 
-A GitHub Issue may serve as the task contract: intent, scope, constraints,
-acceptance criteria and references. The corresponding PR records implementation,
-verification, deviations and review. A separate `docs/tx/` file is not required
-for each task. Create a durable standalone contract only for substantial,
-offline, cross-repository or externally consumed work that needs one.
+- A GitHub Issue #n is TX-n. The Issue is the canonical task contract: intent,
+  scope, constraints, acceptance criteria and references.
+- TX numbers are Issue numbers. They need not be contiguous; gaps are valid.
+  Pull Request numbers are not TX identifiers.
+- ChatGPT may author Issues; the maintainer may edit or direct them. DSH and
+  other executors implement and verify within the agreed scope and report
+  evidence against the Issue.
+- The Issue states the submission path. DSH does not create a PR, push, merge
+  or close the Issue unless the maintainer explicitly directs it.
+- There is no separate TX counter and no mandatory `docs/tx/` journal. When a
+  PR is used, it records implementation, verification, deviations and review.
+  Use a durable standalone contract only for substantial, offline,
+  cross-repository or externally consumed work that Issue/PR history cannot
+  capture.
 
 ## Decisions
 
@@ -48,13 +59,15 @@ are proposals, not automatic synchronizations.
 ## Commits
 
 Prefer Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`,
-`test:`, `build:`, `ci:`, `chore:`.
+`test:`, `build:`, `ci:`, `chore:`. Reference the TX/Issue where applicable,
+for example `feat: ... (TX-3)`.
 
 ## Verification
 
 Use `mise exec -- just doctor` for toolchain checks and
 `mise exec -- just check` for repository validation and project tests.
-Report failures and skipped checks accurately.
+`mise exec -- just test`, `just run` and `just repl` are available for
+narrower checks. Report failures and skipped checks accurately.
 
 ## Adoption
 
