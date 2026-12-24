@@ -1,76 +1,58 @@
-# repo-base
+# Cinnabar
 
-A reusable foundation for software repositories.
+Cinnabar is a research-oriented **design-data workbench**. It treats design
+systems as sources of inspectable facts, transformations, relationships and
+experiments—not as UI libraries that must be adopted wholesale.
 
-Executable configurations, documented conventions,
-and composable automation.
+Initial interests include token extraction, vocabulary and identity,
+context-dependent interpretation, color computation, provenance,
+interactive inspectors and compositional design.
 
-## Purpose
+## Current State
 
-Provide a minimal, inspectable, and reusable repository
-foundation for human and AI contributors.
+**M0 — Executable Foundation.** The first implementation is intentionally
+a minimal Clojure/JVM project. It is not yet a GUI, design-token database,
+or QuickSilver integration.
 
-The foundation is snapshot-first and flat. It has no dependency on
-bedrock or a specific agent harness.
+See [milestones](docs/milestones.md) for the evolving research trajectory.
 
-## Template Initialization
+## Getting Started
 
-Use this repository as a GitHub template, or copy its files into an
-existing project when their dependencies are understood.
+Requires [mise](https://mise.jdx.dev/) and Git.
 
-1. Record the source snapshot and the exact revision you adopted:
+```sh
+mise install
+mise exec -- just doctor
+mise exec -- just check
+mise exec -- just run
+```
 
-   ```text
-   Source: https://github.com/njuyoung35/repo-base
-   Revision: <commit SHA>
-   ```
+The toolchain is declared in `mise.toml`. `just check` performs formatting
+validation for `justfile`, GitHub Actions linting and Clojure tests.
 
-2. Review and replace repository-specific content:
-   - `README.md` (this file)
-   - `CHANGELOG.md`
-   - `docs/adr/0001-repository-foundation.md`
-   - repo-base references and activation status in `docs/repository-engineering.md`
+## Collaboration
 
-3. Install mise, then verify the declared toolchain:
+- GitHub Issues hold scoped questions, experiments and implementation tasks.
+- GitHub PRs hold proposed changes, verification results and review.
+- Accepted decisions of lasting importance live in `docs/adr/`.
+- A separate `docs/tx/` journal is **not** mandatory when Issue/PR history
+  already establishes a sufficient audit trail.
+- Maintainers approve adoption; agents do not push, merge or release without
+  authorization.
 
-   ```sh
-   mise install
-   mise exec -- just doctor
-   mise exec -- just check
-   ```
+See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[repository engineering](docs/repository-engineering.md).
 
-4. Provision the canonical labels. GitHub template repositories copy
-   files, not labels. Authenticate the GitHub CLI, then run:
+## Prior Research
 
-   ```sh
-   mise exec -- gh label create area:docs --color ededed --description "Documentation and repository guidance"
-   mise exec -- gh label create area:tooling --color ededed --description "Development tooling and repository configuration"
-   mise exec -- gh label create area:automation --color ededed --description "CI, workflows, and dependency automation"
-   mise exec -- gh label create area:governance --color ededed --description "Contribution protocol, decisions, and repository governance"
-   ```
+A separate prototype has extracted and normalized substantial subsets of
+Primer, Carbon and Radix design tokens into EDN with provenance. That
+prototype is **not yet part of this repository**. M1 will decide how to
+integrate and verify it.
 
-   The same labels can be created in the repository settings UI.
-   Labeling applies to same-repository PRs only; fork PRs are skipped
-   because their token is read-only.
+## Project Boundaries
 
-5. Review settings that GitHub templates do not copy: Actions
-   permissions and policies, secrets, rulesets, wiki settings, and the
-   Renovate app or runner.
-
-6. Add language-specific tooling and verification. Governed development
-   remains in bootstrap mode until the maintainer explicitly approves
-   and records activation in `docs/repository-engineering.md`.
-
-## Feedback
-
-Consumer projects can report defects or propose improvements at
-<https://github.com/njuyoung35/repo-base/issues/new/choose>. Include the
-source repository, snapshot revision, affected component, and observed
-behavior. Feedback is a proposal; adoption remains a maintainer decision.
-
-## Documentation
-
-- [Repository Engineering](docs/repository-engineering.md)
-- [Contributing](CONTRIBUTING.md)
-- [Architecture Decisions](docs/adr/)
-- [Changelog](CHANGELOG.md)
+- Cinnabar owns its design-data experiments.
+- QuickSilver is a potential future consumer, not a dependency.
+- repo-base supplies a reusable repository foundation.
+- bedrock may provision personal host environments but is not required here.

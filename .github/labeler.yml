@@ -11,6 +11,7 @@ area:tooling:
           - "justfile"
           - ".editorconfig"
           - ".gitignore"
+          - "deps.edn"
 
 area:automation:
   - changed-files:
@@ -28,3 +29,15 @@ area:governance:
           - ".github/ISSUE_TEMPLATE/**"
           - ".github/pull_request_template.md"
           - ".github/CODEOWNERS"
+
+area:clojure:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/**"
+          - "test/**"
+          - "deps.edn"
+
+area:data:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "resources/**"

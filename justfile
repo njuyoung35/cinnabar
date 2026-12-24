@@ -18,11 +18,18 @@ doctor:
     mise exec -- just --version
     mise exec -- gh --version
     mise exec -- actionlint --version
+    mise exec -- java -version
+    mise exec -- clojure -Sdescribe
 
 # Run repository verification.
 check:
     just --fmt --check
     actionlint
+    clojure -M:test
+
+# Run the smallest Cinnabar entry point.
+run:
+    clojure -M -m cinnabar.core
 
 # Show the current repository state.
 status:
