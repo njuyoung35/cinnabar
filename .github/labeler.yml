@@ -1,3 +1,6 @@
+# Path-based PR labels. Every label referenced here must exist in the repository.
+# Work-kind labels are applied deliberately and are not inferred from paths.
+
 area:docs:
   - changed-files:
       - any-glob-to-any-file:
@@ -36,8 +39,3 @@ area:clojure:
           - "src/**"
           - "test/**"
           - "deps.edn"
-
-area:data:
-  - changed-files:
-      - any-glob-to-any-file:
-          - "resources/**"
